@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz de Perguntas - PERGPAD</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    background: #066483;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  h1, h2 {
+    text-align: center;
+    color: #f9f9f9;
+  }
+  #quiz-container {
+    background: #043d63;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(14, 0, 0, 0);
+  }
+  .question {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+  .answers {
+    list-style: none;
+    padding: 0;
+  }
+  .answers li {
+    margin-bottom: 10px;
+  }
+  .answers button {
+    width: 100%;
+    padding: 10px;
+    background-color: #07706c;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .answers button:hover {
+    background-color: #0a5d3d;
+  }
+  #score {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    text-align: center;
+  }
+  #ranking {
+    margin-top: 30px;
+  }
+  #ranking h2 {
+    margin-bottom: 10px;
+  }
+  #ranking-list {
+    list-style: none;
+    padding: 0;
+  }
+  #ranking-list li {
+    background: #fff;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+  }
+  #name-form {
+    margin-top: 20px;
+    text-align: center;
+  }
+  #name-form input[type="text"] {
+    padding: 8px;
+    font-size: 1rem;
+    width: 60%;
+    border: 2px solid #042747;
+    border-radius: 5px;
+  }
+  #name-form button {
+    padding: 8px 15px;
+    font-size: 1rem;
+    background-color: #095467;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+  #name-form button:hover {
+    background-color: #09567a;
+  }
+</style>
+</head>
+<body>
+
+<h1>Quiz de Perguntas PERGPAD</h1>
+
+<div id="quiz-container">
+  <div id="question-container">
+    <div class="question" id="question"></div>
+    <ul class="answers" id="answers"></ul>
+  </div>
+
+  <div id="score">Pontuação: 0</div>
+
+  <div id="name-form" style="display:none;">
+    <input type="text" id="player-name" placeholder="Digite seu nome para o ranking" />
+    <button onclick="saveScore()">Salvar Pontuação</button>
+  </div>
+
+  <div id="ranking">
+    <h2>Ranking</h2>
+    <ul id="ranking-list"></ul>
+  </div>
+</div>
+
+<script>
+  const questions = [
+   
+  {
+      question: "Quem é o diretor do Colégio?",
+      answers: [
+        { text: "Daniel", correct: true },
+        { text: "Carlos Alcantra", correct: false },
+        { text: "Jackson", correct: false },
+        { text: "Bruno", correct: false },
+      ]
+    },
+    {
+      question: "Quem é o prefeito de Paranavaì?",
+      answers: [
+        { text: "Mauricio Gelen", correct: true },
+        { text: "Renata Bordin", correct: false },
+        { text: "Valdir", correct: false },
+        { text: "Ruan Narduci", correct: false },
+      ]
+    },
+    {
+      question: "Qual a capital do Brasil?",
+      answers: [
+        { text: "Brasília", correct: true },
+        { text: "Rio de Janeiro", correct: false },
+        { text: "São Paulo", correct: false },
+        { text: "Salvador", correct: false },
+      ]
+    },
+    {
+      question: "Quem escreveu 'Dom Casmurro'?",
+      answers: [
+        { text: "Machado de Assis", correct: true },
+        { text: "José de Alencar", correct: false },
+        { text: "Carlos Drummond de Andrade", correct: false },
+        { text: "Clarice Lispector", correct: false },
+      ]
+    },
+    {
+      question: "Qual é o maior planeta do sistema solar?",
+      answers: [
+        { text: "Júpiter", correct: true },
+        { text: "Saturno", correct: false },
+        { text: "Terra", correct: false },
+        { text: "Marte", correct: false },
+      ]
+    },
+    {
+      question: "Em que ano o Brasil foi descoberto?",
+      answers: [
+        { text: "1500", correct: true },
+        { text: "1492", correct: false },
+        { text: "1600", correct: false },
+        { text: "1800", correct: false },
+      ]
+    },
+    {
+    question: "Quantos andares  tem a escola?",
+      answers: [
+        { text: "2", correct: true },
+        { text: "5", correct: false },
+        { text: "4", correct: false },
+        { text: "1", correct: false },
+      ]
+    
+    },
+    {
+      question: "Qual é a fórmula da água?",
+      answers: [
+        { text: "H₂O", correct: true },
+        { text: "CO₂", correct: false },
+        { text: "O₂", correct: false },
+        { text: "NaCl", correct: false },
+      ]
+    },
+
+    {
+      question: "Quem foi Rita lee?",
+      answers: [
+        { text: "Cantora", correct: true },
+        { text: "Pintora", correct: false },
+        { text: "Escritora", correct: false },
+        { text: "Advogada", correct: false },
+      ]
+    },
+    {
+      question: "Qual é a melhor turma?",
+      answers: [
+
+        { text: "1 FD", correct: false },
+        { text: "2 JD", correct: false },
+        { text: "3 A", correct: false },
+        { text: "3 JD", correct: true },
+      ]
+    }
+  ];
+
+  let currentQuestionIndex = 0;
+  let score = 0;
+  let quizEnded = false;
+
+  const questionEl = document.getElementById('question');
+  const answersEl = document.getElementById('answers');
+  const scoreEl = document.getElementById('score');
+  const nameForm = document.getElementById('name-form');
+  const rankingList = document.getElementById('ranking-list');
+
+  function showQuestion() {
+    if(currentQuestionIndex >= questions.length){
+      endQuiz();
+      return;
+    }
+
+    const currentQuestion = questions[currentQuestionIndex];
+    questionEl.textContent = currentQuestion.question;
+    answersEl.innerHTML = '';
+
+    currentQuestion.answers.forEach((answer, index) => {
+      const button = document.createElement('button');
+      button.textContent = answer.text;
+      button.onclick = () => selectAnswer(answer.correct);
+      const li = document.createElement('li');
+      li.appendChild(button);
+      answersEl.appendChild(li);
+    });
+  }
+
+  function selectAnswer(correct) {
+    if(quizEnded) return;
+
+    if(correct){
+      score += 10;
+      alert('Resposta correta! +10 pontos');
+    } else {
+      score -= 5;
+      alert('Resposta errada! -5 pontos');
+    }
+    scoreEl.textContent = `Pontuação: ${score}`;
+    currentQuestionIndex++;
+    showQuestion();
+  }
+
+  function endQuiz() {
+    quizEnded = true;
+    questionEl.textContent = 'Quiz finalizado!';
+    answersEl.innerHTML = '';
+    nameForm.style.display = 'block';
+  }
+
+  function saveScore() {
+    const playerName = document.getElementById('player-name').value.trim();
+    if(!playerName){
+      alert('Por favor, digite seu nome!');
+      return;
+    }
+
+    const ranking = JSON.parse(localStorage.getItem('ranking')) || [];
+    ranking.push({name: playerName, score});
+    ranking.sort((a,b) => b.score - a.score); // ordena decrescente
+    if(ranking.length > 10) ranking.length = 10; // mantém top 10
+    localStorage.setItem('ranking', JSON.stringify(ranking));
+
+    displayRanking();
+    nameForm.style.display = 'none';
+    alert('Pontuação salva! Veja o ranking abaixo.');
+  }
+
+  function displayRanking() {
+    const ranking = JSON.parse(localStorage.getItem('ranking')) || [];
+    rankingList.innerHTML = '';
+    if(ranking.length === 0){
+      rankingList.innerHTML = '<li>Ninguém no ranking ainda.</li>';
+      return;
+    }
+    ranking.forEach(entry => {
+      const li = document.createElement('li');
+      li.textContent = entry.name;
+      const span = document.createElement('span');
+      span.textContent = `${entry.score} pts`;
+      li.appendChild(span);
+      rankingList.appendChild(li);
+    });
+  }
+
+  // Inicia o quiz e ranking
+  showQuestion();
+  displayRanking();
+</script>
+
+</body>
+</html>
